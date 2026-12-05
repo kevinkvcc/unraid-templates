@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maintainer>
+  <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
+  <Profile>
+    Maintainer of PiAWG (AmneziaWG Docker with PiVPN-style CLI and UniFi Travel Router compatibility).
+  </Profile>
+  <WebPage>https://github.com/kevinkvcc/piawg</WebPage>
+</Maintainer>
