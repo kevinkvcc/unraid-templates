@@ -2,25 +2,22 @@
 <Container version="2">
   <Name>PiAWG</Name>
   <Repository>ghcr.io/kevinkvcc/piawg:latest</Repository>
-  <Registry>https://github.com/kevinkvcc/piawg/pkgs/container/piawg</Registry>
+  <Registry>https://ghcr.io/kevinkvcc/piawg</Registry>
   <Network>bridge</Network>
-  <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
+  <Overview>PiVPN-style AmneziaWG VPN server (amneziawg-go + amneziawg-tools) with auto-generated keys, AWG 1.5/2.0 hybrid obfuscation (UniFi Travel Router compatible), built-in TCP MSS Clamping, and QR code management via container Console (piawg -a / piawg -qr / piawg -d).</Overview>
   <Support>https://github.com/kevinkvcc/piawg/issues</Support>
   <Project>https://github.com/kevinkvcc/piawg</Project>
-  <Overview>PiVPN-style AmneziaWG VPN server (amneziawg-go + amneziawg-tools) with auto-generated keys, AWG 1.5/2.0 hybrid obfuscation (UniFi Travel Router compatible), built-in TCP MSS Clamping, and QR code management via container Console (piawg -a / piawg -qr / piawg -d).</Overview>
+  <ReadMe>https://raw.githubusercontent.com/kevinkvcc/piawg/main/README.md</ReadMe>
+  <TemplateURL>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/templates/piawg.xml</TemplateURL>
   <Category>Network:VPN</Category>
-  <WebUI/>
-  <TemplateURL>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/piawg.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
+  <ExtraSearchTerms>amnezia amneziawg wireguard pivpn vpn unifi travel router dpi obfuscation</ExtraSearchTerms>
+  <Requires>Open the container Console after starting and run 'piawg -a' to create your first client profile and QR code. Forward the UDP port on your router.</Requires>
+  <MinVer>6.9</MinVer>
+  <License>MIT</License>
   <ExtraParams>--cap-add=NET_ADMIN --device=/dev/net/tun --sysctl net.ipv4.ip_forward=1 --sysctl net.ipv4.conf.all.src_valid_mark=1 --init</ExtraParams>
-  <PostArgs/>
-  <CPUset/>
-  <DateInstalled/>
-  <DonateText/>
-  <DonateLink/>
-  <Requires>Open the container Console after starting and run 'piawg -a' to create your first client profile and QR code. Remember to forward the UDP port on your router.</Requires>
   <Config Name="UDP Port" Target="443" Default="443" Mode="udp" Description="Host UDP port mapped to container port 443. Forward this UDP port on your router. If you change this from 443, also set PIAWG_ENDPOINT_PORT below to match." Type="Port" Display="always" Required="true" Mask="false">443</Config>
   <Config Name="Config / Appdata Path" Target="/etc/amnezia/amneziawg" Default="/mnt/user/appdata/piawg" Mode="rw" Description="Persistent storage for server keys, awg0.conf, client profiles, and piawg -bk backups." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/piawg</Config>
   <Config Name="Public Host / DDNS (PIAWG_HOST)" Target="PIAWG_HOST" Default="" Mode="" Description="[REQUIRED] Your public DDNS domain name or static public IP (without port)." Type="Variable" Display="always" Required="true" Mask="false"/>
