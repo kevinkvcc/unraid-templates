@@ -18,7 +18,7 @@
   <MinVer>6.9</MinVer>
   <License>MIT</License>
   <ExtraParams>--cap-add=NET_ADMIN --device=/dev/net/tun --init</ExtraParams>
-  <Config Name="UDP Port" Target="443" Default="443" Mode="udp" Description="Host UDP port mapped to container port 443. Forward this UDP port on your router. [IMPORTANT] If you change this from 443, you MUST also set PIAWG_ENDPOINT_PORT below to match." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="UDP Port" Target="443" Default="443" Mode="udp" Description="Bridge mode only (ignored in Host / br0 mode — change PIAWG_PORT instead). Host UDP port mapped to container port 443. Forward this UDP port on your router. [IMPORTANT] If you change this from 443, you MUST also set PIAWG_ENDPOINT_PORT below to match." Type="Port" Display="always" Required="true" Mask="false"/>
   <Config Name="Config / Appdata Path" Target="/etc/amnezia/amneziawg" Default="/mnt/user/appdata/piawg" Mode="rw" Description="Persistent storage for server keys, awg0.conf, client profiles, and piawg -bk backups." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Public Host / DDNS (PIAWG_HOST)" Target="PIAWG_HOST" Default="" Mode="" Description="[REQUIRED] Your public DDNS domain name or static public IP (without port)." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Public Endpoint Port (PIAWG_ENDPOINT_PORT)" Target="PIAWG_ENDPOINT_PORT" Default="" Mode="" Description="Optional public UDP port written into client Endpoint / QR codes. Leave empty to use PIAWG_PORT (443). Set this to match your Host UDP Port if you changed it above or use asymmetric router port forwarding." Type="Variable" Display="always" Required="false" Mask="false"/>
