@@ -7,7 +7,12 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
-  <Overview>PiVPN-style AmneziaWG VPN server (amneziawg-go + amneziawg-tools) with auto-generated keys, AWG 1.5/2.0 hybrid obfuscation (UniFi Travel Router compatible), built-in TCP MSS Clamping, and QR code management via container Console (piawg -a / piawg -qr / piawg -d).</Overview>
+  <Overview>PiVPN-style AmneziaWG VPN server (amneziawg-go + amneziawg-tools) with auto-generated keys, AWG 1.5/2.0 hybrid obfuscation (UniFi Travel Router compatible), built-in TCP MSS Clamping, and QR code management via container Console (piawg -a / piawg -qr / piawg -d).
+
+Network Modes:
+- Bridge (Recommended)
+- Host (Supported)
+- Custom : br0 / ipvlan (Not Supported)</Overview>
   <Support>https://github.com/kevinkvcc/piawg/issues</Support>
   <Project>https://github.com/kevinkvcc/piawg</Project>
   <ReadMe>https://raw.githubusercontent.com/kevinkvcc/piawg/main/README.md</ReadMe>
