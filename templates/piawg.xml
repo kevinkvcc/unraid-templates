@@ -19,7 +19,6 @@ Network Modes:
   <TemplateURL>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/templates/piawg.xml</TemplateURL>
   <Category>Network:VPN</Category>
   <ExtraSearchTerms>amnezia amneziawg wireguard pivpn vpn unifi travel router dpi obfuscation</ExtraSearchTerms>
-  <Requires>Use Bridge (recommended) or Host network mode (Custom : br0 / ipvlan is not supported). Open the container Console after starting and run 'piawg -a' to create your first client profile and QR code, and forward the UDP port on your router.</Requires>
   <MinVer>6.9</MinVer>
   <License>MIT</License>
   <ExtraParams>--cap-add=NET_ADMIN --device=/dev/net/tun --init</ExtraParams>
