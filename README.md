@@ -1,6 +1,14 @@
-# Unraid Community Applications Templates (`kevinkvcc`)
+<p align="center">
+  <img src="icons/piawg.png" alt="PiAWG Icon" width="112" height="112" />
+</p>
 
-Official Unraid Docker templates maintained by [kevinkvcc](https://github.com/kevinkvcc).
+<h1 align="center">Unraid Community Applications Templates (<code>kevinkvcc</code>)</h1>
+
+<p align="center">
+  Official Unraid Docker templates maintained by <a href="https://github.com/kevinkvcc">kevinkvcc</a>.
+</p>
+
+---
 
 ## Templates
 
