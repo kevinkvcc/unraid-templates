@@ -12,7 +12,7 @@
 
 ## Templates
 
-- **PiAWG** (`templates/piawg.xml`): Universal AmneziaWG Docker (`amneziawg-go` + `amneziawg-tools`) with PiVPN-style CLI (`piawg`), UniFi Travel Router compatibility, and built-in TCP MSS Clamping.
+- **PiAWG** (`templates/piawg.xml`): Zero-config AmneziaWG VPN server in Docker with DPI obfuscation, a PiVPN-style CLI (`piawg`), QR codes, and UniFi Travel Router compatibility.
   - Project: https://github.com/kevinkvcc/piawg
   - Image: `ghcr.io/kevinkvcc/piawg:latest`
   - Network Modes: **Bridge** (recommended), **Host**, or **Custom** (`ipvlan` / `macvlan`)

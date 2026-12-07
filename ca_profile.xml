@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommunityApplications>
   <Profile>
-    Unraid Docker templates maintained by kevinkvcc, featuring PiAWG — a universal AmneziaWG VPN server with a PiVPN-style CLI, built-in TCP MSS Clamping, and UniFi Travel Router compatibility.
+    Unraid Docker templates maintained by kevinkvcc, featuring PiAWG — a zero-config AmneziaWG VPN server with DPI obfuscation, a PiVPN-style CLI, and UniFi Travel Router compatibility.
   </Profile>
   <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
   <WebPage>https://github.com/kevinkvcc/piawg</WebPage>
