@@ -7,12 +7,12 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
-  <Overview>PiVPN-style AmneziaWG VPN server (amneziawg-go + amneziawg-tools) with auto-generated keys, AWG 1.5/2.0 hybrid obfuscation (UniFi Travel Router compatible), built-in TCP MSS Clamping, and QR code management via container Console (piawg -a / piawg -qr / piawg -d).
+  <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation, a PiVPN-style CLI (piawg -a / -qr / -d), built-in TCP MSS Clamping, and UniFi Travel Router compatibility.
 
 Network Modes:
 - Bridge (Recommended)
 - Host (Supported)
-- Custom — ipvlan / macvlan, e.g. br0 / br1 (Supported)</Overview>
+- Custom (ipvlan / macvlan — Supported)</Overview>
   <Support>https://github.com/kevinkvcc/piawg/issues</Support>
   <Project>https://github.com/kevinkvcc/piawg</Project>
   <ReadMe>https://raw.githubusercontent.com/kevinkvcc/piawg/main/README.md</ReadMe>
@@ -35,6 +35,6 @@ Network Modes:
   <Config Name="Client AllowedIPs (PIAWG_ALLOWED_IPS)" Target="PIAWG_ALLOWED_IPS" Default="0.0.0.0/0" Mode="" Description="Client routing rules (0.0.0.0/0 for full tunnel)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Persistent Keepalive (PIAWG_KEEPALIVE)" Target="PIAWG_KEEPALIVE" Default="25" Mode="" Description="Client PersistentKeepalive interval in seconds (set 0 to disable)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Use PresharedKey (PIAWG_USE_PSK)" Target="PIAWG_USE_PSK" Default="1" Mode="" Description="Generate a PresharedKey (PSK) for each new client by default (1=yes, 0=no)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="LAN NAT Bypass CIDRs (PIAWG_LAN_BYPASS)" Target="PIAWG_LAN_BYPASS" Default="" Mode="" Description="Optional comma-separated LAN CIDRs to skip NAT masquerade (e.g. 192.168.1.0/24). Supported in Host or Custom (ipvlan/macvlan) mode (requires a router static route for PIAWG_SUBNET); leave empty in Bridge mode." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="LAN NAT Bypass CIDRs (PIAWG_LAN_BYPASS)" Target="PIAWG_LAN_BYPASS" Default="" Mode="" Description="Optional LAN CIDRs to bypass NAT and preserve real client IPs (e.g. 192.168.1.0/24). For Host or Custom mode only (requires a router static route for PIAWG_SUBNET); leave empty in Bridge mode." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Egress Interface Override (PIAWG_EGRESS_DEV)" Target="PIAWG_EGRESS_DEV" Default="" Mode="" Description="Optional egress interface for NAT masquerade (auto-detected when empty; mainly for multi-NIC Host mode)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
