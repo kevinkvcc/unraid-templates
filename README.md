@@ -1,21 +1,12 @@
-<p align="center">
-  <img src="icons/piawg.png" alt="PiAWG Icon" width="112" height="112" />
-</p>
+# Unraid Community Applications Templates (`kevinkvcc`)
 
-<h1 align="center">Unraid Community Applications Templates (<code>kevinkvcc</code>)</h1>
-
-<p align="center">
-  Official Unraid Docker templates maintained by <a href="https://github.com/kevinkvcc">kevinkvcc</a>.
-</p>
-
----
+Official Unraid Docker templates maintained by [kevinkvcc](https://github.com/kevinkvcc).
 
 ## Templates
 
-- **PiAWG** (`templates/piawg.xml`): Zero-config AmneziaWG VPN server in Docker with DPI obfuscation, a PiVPN-style CLI (`piawg`), QR codes, and UniFi Travel Router compatibility.
-  - Project: https://github.com/kevinkvcc/piawg
-  - Image: `ghcr.io/kevinkvcc/piawg:latest`
-  - Network Modes: **Bridge** (default), **Host**, or **Custom** (`ipvlan` / `macvlan`)
+| Icon | App | Description | Network Modes | Links |
+| :---: | :--- | :--- | :--- | :--- |
+| <img src="icons/piawg.png" alt="PiAWG" width="40" height="40" /> | **PiAWG** | Zero-config AmneziaWG VPN server in Docker with DPI obfuscation, a PiVPN-style CLI (`piawg`), QR codes, and UniFi Travel Router compatibility. | `Bridge` (default), `Host`, `Custom` (`ipvlan` / `macvlan`) | [Project](https://github.com/kevinkvcc/piawg) · [Template](templates/piawg.xml) |
 
 ## License
 
