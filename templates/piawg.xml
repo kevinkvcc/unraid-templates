@@ -10,7 +10,7 @@
   <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation, a PiVPN-style CLI (piawg -a / -qr / -d), built-in TCP MSS Clamping, and UniFi Travel Router compatibility.
 
 Network Modes:
-- Bridge (Recommended)
+- Bridge (Default)
 - Host (Supported)
 - Custom (ipvlan / macvlan — Supported)</Overview>
   <Support>https://github.com/kevinkvcc/piawg/issues</Support>
