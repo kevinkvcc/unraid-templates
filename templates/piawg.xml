@@ -17,6 +17,11 @@ Network Modes:
 - Host (Supported)
 - Custom (ipvlan / macvlan — Supported)</Overview>
   <Changes>
+### 2026-12-13 (v1.5.4)
+- Changed default PIAWG_MTU from 1350 to 1280 to prevent Path MTU blackholes on 4G/5G, hotel Wi-Fi, IPv6, and AWG 2.0/3.1 obfuscation (aligning with Tailscale, Cloudflare WARP, and official WireGuard mobile clients).
+- Advanced users on pure fiber networks can optionally override PIAWG_MTU to 1350-1380.
+- Non-breaking update from v1.5.3 (existing configs are untouched; run piawg -sync to update stored client .conf files if changing MTU).
+
 ### 2026-12-13 (v1.5.3)
 - Uses bundled userspace amneziawg-go (no host kernel module required) for consistent AWG 2.0 / 3.1 compatibility.
 - Standardized RFC 5780 STUN I1 across all protocol profiles (2.0, 3.1, utr, 1.5), with native UniFi Travel Router (6.6.123+) support on default 2.0.
@@ -49,7 +54,7 @@ Network Modes:
   <Config Name="Secondary DNS (PIAWG_DNS2)" Target="PIAWG_DNS2" Default="" Mode="" Description="Optional secondary DNS server pushed to VPN clients." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Internal Listen Port (PIAWG_PORT)" Target="PIAWG_PORT" Default="443" Mode="" Description="[Host / Custom mode only] Container UDP ListenPort. Forward this UDP port on your router." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="VPN Subnet Prefix (PIAWG_SUBNET)" Target="PIAWG_SUBNET" Default="10.8.1" Mode="" Description="Client VPN IPv4 subnet prefix (e.g. 10.8.1 or 10.8.1.0/24; allocates .2 through .254; applies on initial setup only)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Tunnel MTU (PIAWG_MTU)" Target="PIAWG_MTU" Default="1350" Mode="" Description="Tunnel MTU (1350 recommended for AmneziaWG obfuscation overhead; try 1280 for 4G/5G cellular or IPv6 networks)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Tunnel MTU (PIAWG_MTU)" Target="PIAWG_MTU" Default="1280" Mode="" Description="Tunnel MTU (1280 default prevents Path MTU blackholes on 4G/5G, hotel Wi-Fi, IPv6, and AWG 2.0/3.1 obfuscation; advanced users on pure fiber networks can optionally override to 1350-1380)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Client AllowedIPs (PIAWG_ALLOWED_IPS)" Target="PIAWG_ALLOWED_IPS" Default="0.0.0.0/0" Mode="" Description="Client routing rules (0.0.0.0/0 for full tunnel)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Persistent Keepalive (PIAWG_KEEPALIVE)" Target="PIAWG_KEEPALIVE" Default="25" Mode="" Description="Client PersistentKeepalive interval in seconds (set 0 to disable)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Use PresharedKey (PIAWG_USE_PSK)" Target="PIAWG_USE_PSK" Default="1" Mode="" Description="Generate a PresharedKey (PSK) for each new client by default (1=yes, 0=no)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
