@@ -7,15 +7,24 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
-  <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation, a PiVPN-style CLI (piawg -a / -qr / -d), built-in TCP MSS Clamping, and UniFi Travel Router compatibility.
+  <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation (AWG 2.0 default and AWG 3.1 switchable via piawg -obfs), a PiVPN-style CLI (piawg -a / -qr / -d / -obfs), built-in TCP MSS Clamping, and native UniFi Travel Router compatibility (firmware 6.6.123+ on AWG 2.0).
 
 Network Modes:
 - Bridge (Default)
 - Host (Supported)
 - Custom (ipvlan / macvlan — Supported)</Overview>
+  <Changes>
+### 2026-12-13 (v1.5.2)
+- Improved VPN client compatibility by enforcing Jmin &lt; Jmax on newly generated obfuscation configs.
+- Added a cross-profile warning when restoring backups with piawg -rs.
+- Non-breaking update from v1.5.1 (existing configs and clients are untouched).
+
+### 2026-12-11 (v1.5.1)
+- Added multi-protocol obfuscation switching (piawg -obfs) supporting AWG 2.0 (default) and AWG 3.1, plus backup/restore enhancements.
+  </Changes>
   <Support>https://github.com/kevinkvcc/piawg/issues</Support>
   <Project>https://github.com/kevinkvcc/piawg</Project>
-  <ReadMe>https://raw.githubusercontent.com/kevinkvcc/piawg/main/README.md</ReadMe>
+  <ReadMe>https://github.com/kevinkvcc/piawg#readme</ReadMe>
   <TemplateURL>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/templates/piawg.xml</TemplateURL>
   <Category>Network:VPN</Category>
   <ExtraSearchTerms>amnezia amneziawg wireguard pivpn vpn unifi travel router dpi obfuscation</ExtraSearchTerms>
