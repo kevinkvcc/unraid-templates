@@ -20,7 +20,7 @@ Network Modes:
 ### 2026-12-14 (v1.6.0)
 - Added automatic IPv6 leak protection (PIAWG_IPV6_BLOCK=1, enabled by default): blocks IPv6 inside the tunnel on dual-stack networks (such as 5G or modern home broadband) so devices switch to IPv4 immediately without delays or leaking your real IPv6 address.
 - Added --sysctl net.ipv6.conf.all.forwarding=1 to Extra Parameters (if omitted or PIAWG_MTU &lt; 1280, PiAWG logs a clear warning and hint and stays in IPv4-only mode without failing startup).
-- Added -ipv4 flag (piawg -a &lt;name&gt; -ipv4) for routers or clients that require an IPv4-only config.
+- Added -ipv4 flag (piawg -a &lt;name&gt; -ipv4) for routers or clients that require an IPv4-only config, and labeled IPv4-only clients with (IPv4 only) across piawg commands (-a, -l, -c, -s, -qr).
 - Non-breaking update from v1.5.4 (existing configs and peers continue working untouched).
 
 ### 2026-12-13 (v1.5.4)
