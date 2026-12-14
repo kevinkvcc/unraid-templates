@@ -18,9 +18,10 @@ Network Modes:
 - Custom (ipvlan / macvlan — Supported)</Overview>
   <Changes>
 ### 2026-12-14 (v1.6.0)
-- Added automatic IPv6 leak prevention (PIAWG_IPV6_BLOCK=1): assigns a deterministic IPv6 ULA /64 and rejects forwarded IPv6 via ip6tables (icmp6-adm-prohibited) for instant IPv4 fallback without timeouts.
-- Added --sysctl net.ipv6.conf.all.forwarding=1 to ExtraParams (gracefully falls back to IPv4-only with a warning if sysctl is missing or PIAWG_MTU &lt; 1280).
-- Added -ipv4 (and --ipv4) flag to piawg -a for strict routers/clients that require IPv4-only profiles.
+- Added automatic IPv6 leak protection (PIAWG_IPV6_BLOCK=1, enabled by default): blocks IPv6 inside the tunnel on dual-stack networks (such as 5G or modern home broadband) so devices switch to IPv4 immediately without delays or leaking your real IPv6 address.
+- Added --sysctl net.ipv6.conf.all.forwarding=1 to Extra Parameters (if omitted or PIAWG_MTU &lt; 1280, PiAWG logs a clear warning and hint and stays in IPv4-only mode without failing startup).
+- Added -ipv4 flag (piawg -a &lt;name&gt; -ipv4) for routers or clients that require an IPv4-only config.
+- Non-breaking update from v1.5.4 (existing configs and peers continue working untouched).
 
 ### 2026-12-13 (v1.5.4)
 - Changed default PIAWG_MTU from 1350 to 1280 to prevent Path MTU blackholes on 4G/5G, hotel Wi-Fi, IPv6, and AWG 2.0/3.1 obfuscation (aligning with Tailscale, Cloudflare WARP, and official WireGuard mobile clients).
@@ -63,7 +64,7 @@ Network Modes:
   <Config Name="Client AllowedIPs (PIAWG_ALLOWED_IPS)" Target="PIAWG_ALLOWED_IPS" Default="0.0.0.0/0" Mode="" Description="Client routing rules (0.0.0.0/0 for full tunnel)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Persistent Keepalive (PIAWG_KEEPALIVE)" Target="PIAWG_KEEPALIVE" Default="25" Mode="" Description="Client PersistentKeepalive interval in seconds (set 0 to disable)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Use PresharedKey (PIAWG_USE_PSK)" Target="PIAWG_USE_PSK" Default="1" Mode="" Description="Generate a PresharedKey (PSK) for each new client by default (1=yes, 0=no)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="IPv6 Leak Prevention (PIAWG_IPV6_BLOCK)" Target="PIAWG_IPV6_BLOCK" Default="1" Mode="" Description="Automatic IPv6 leak prevention via ULA + ip6tables FORWARD REJECT for instant IPv4 fallback without timeouts (1=auto-probe &amp; enable, 0=disable; gracefully falls back to IPv4-only if sysctl is missing or PIAWG_MTU &lt; 1280)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="IPv6 Leak Prevention (PIAWG_IPV6_BLOCK)" Target="PIAWG_IPV6_BLOCK" Default="1" Mode="" Description="Prevent IPv6 leaks by blocking IPv6 traffic (1 = enabled, 0 = disabled). Requires --sysctl net.ipv6.conf.all.forwarding=1 in Extra Parameters; otherwise protection is off and IPv6 may leak." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="LAN NAT Bypass CIDRs (PIAWG_LAN_BYPASS)" Target="PIAWG_LAN_BYPASS" Default="" Mode="" Description="[Optional] Enter your home LAN subnet(s) (e.g. 192.168.1.0/24) to show real VPN IPs on your LAN. Host / Custom mode only (requires a router static route, e.g. route 10.8.1.0/24 via the container/host LAN IP); not supported in Bridge mode." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Egress Interface Override (PIAWG_EGRESS_DEV)" Target="PIAWG_EGRESS_DEV" Default="" Mode="" Description="Optional egress interface for NAT masquerade (auto-detected when empty; mainly for multi-NIC Host mode)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
