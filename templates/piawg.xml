@@ -7,16 +7,21 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
-  <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation (AWG 2.0 default and AWG 3.1 switchable via piawg -obfs), a PiVPN-style CLI (piawg -a / -qr / -d / -obfs), built-in TCP MSS Clamping, and native UniFi Travel Router compatibility (firmware 6.6.123+ on AWG 2.0). Powered by bundled userspace amneziawg-go—no host kernel module or --privileged mode required.
+  <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation (AWG 2.0 default and AWG 3.1 switchable via piawg -obfs), built-in traffic stats &amp; live bandwidth monitoring (piawg -stat / piawg -stat -live), a PiVPN-style CLI (piawg -a / -qr / -d / -obfs / -stat), built-in TCP MSS Clamping, and native UniFi Travel Router compatibility (firmware 6.6.123+ on AWG 2.0). Powered by bundled userspace amneziawg-go—no host kernel module or --privileged mode required.
 
 Getting Started (CLI-only, no WebUI):
-Click the PiAWG container icon → Console, then run piawg -d to verify diagnostics and piawg -a to create your first client (use piawg -qr &lt;name&gt; to show QR codes).
+Click the PiAWG container icon → Console, then run piawg -d to verify diagnostics and piawg -a to create your first client (use piawg -qr &lt;name&gt; to show QR codes, piawg -stat for traffic stats, and piawg -stat -live for real-time bandwidth).
 
 Network Modes:
 - Bridge (Default)
 - Host (Supported)
 - Custom (ipvlan / macvlan — Supported)</Overview>
   <Changes>
+### 2026-12-17 (v1.7.0)
+- Added built-in traffic stats (piawg -stat), historical Daily/Weekly/Monthly/Yearly graphs (piawg -stat awg0 / piawg -stat &lt;client&gt;), and a 1-second live bandwidth monitor (piawg -stat -live). History is saved automatically in traffic.db inside appdata and included in piawg -bk / piawg -rs backups.
+- Breaking CLI change: unified all 15 commands and sub-options to single-dash syntax (legacy dashless commands like piawg add and double-dash flags like --yes / --dry-run / --force / --ipv4 were removed). See the README v1.6 to v1.7 table if you use custom scripts.
+- Existing configs, keys, and clients in appdata are preserved automatically on upgrade (no need to re-import client profiles).
+
 ### 2026-12-14 (v1.6.0)
 - Added automatic IPv6 leak protection (PIAWG_IPV6_BLOCK=1, enabled by default): blocks IPv6 inside the tunnel on dual-stack networks (such as 5G or modern home broadband) so devices switch to IPv4 immediately without delays or leaking your real IPv6 address.
 - Added --sysctl net.ipv6.conf.all.forwarding=1 to Extra Parameters (if omitted or PIAWG_MTU &lt; 1280, PiAWG logs a clear warning and hint and stays in IPv4-only mode without failing startup).
@@ -47,16 +52,16 @@ Network Modes:
   <ReadMe>https://github.com/kevinkvcc/piawg#readme</ReadMe>
   <TemplateURL>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/templates/piawg.xml</TemplateURL>
   <Category>Network:VPN</Category>
-  <ExtraSearchTerms>amnezia amneziawg awg wireguard pivpn vpn unifi utr travel router dpi obfuscation</ExtraSearchTerms>
+  <ExtraSearchTerms>amnezia amneziawg awg wireguard pivpn vpn unifi utr travel router dpi obfuscation traffic stats bandwidth monitor</ExtraSearchTerms>
   <MinVer>6.9</MinVer>
   <License>MIT</License>
   <ExtraParams>--cap-add=NET_ADMIN --device=/dev/net/tun --init --sysctl net.ipv6.conf.all.forwarding=1</ExtraParams>
   <Config Name="UDP Port" Target="443" Default="443" Mode="udp" Description="[Bridge mode only] Forward this UDP port on your router. If changed from 443, also set PIAWG_ENDPOINT_PORT below." Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Config / Appdata Path" Target="/etc/amnezia/amneziawg" Default="/mnt/user/appdata/piawg" Mode="rw" Description="Persistent storage for server keys, awg0.conf, client profiles, and piawg -bk backups." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config / Appdata Path" Target="/etc/amnezia/amneziawg" Default="/mnt/user/appdata/piawg" Mode="rw" Description="Persistent storage for server keys, awg0.conf, client profiles, traffic history (traffic.db), and piawg -bk backups." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Public Host / DDNS (PIAWG_HOST)" Target="PIAWG_HOST" Default="" Mode="" Description="[REQUIRED] Your public DDNS domain name or static public IP (without port)." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Public Endpoint Port (PIAWG_ENDPOINT_PORT)" Target="PIAWG_ENDPOINT_PORT" Default="" Mode="" Description="[Optional] Public UDP port for client configs. Only set if you changed UDP Port above or your router uses a different external port." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Primary DNS (PIAWG_DNS1)" Target="PIAWG_DNS1" Default="1.1.1.1" Mode="" Description="Primary DNS server pushed to VPN clients (e.g. 1.1.1.1, 8.8.8.8, or your LAN AdGuard Home / Pi-hole IP)." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Timezone (TZ)" Target="TZ" Default="UTC" Mode="" Description="Container timezone for logs and client creation timestamps (e.g. UTC, Asia/Hong_Kong, America/New_York)." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Timezone (TZ)" Target="TZ" Default="UTC" Mode="" Description="Container timezone for logs, client creation timestamps, and traffic graphs (e.g. UTC, Asia/Hong_Kong, America/New_York)." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Secondary DNS (PIAWG_DNS2)" Target="PIAWG_DNS2" Default="" Mode="" Description="Optional secondary DNS server pushed to VPN clients." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Internal Listen Port (PIAWG_PORT)" Target="PIAWG_PORT" Default="443" Mode="" Description="[Host / Custom mode only] Container UDP ListenPort. Forward this UDP port on your router." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="VPN Subnet Prefix (PIAWG_SUBNET)" Target="PIAWG_SUBNET" Default="10.8.1" Mode="" Description="Client VPN IPv4 subnet prefix (e.g. 10.8.1 or 10.8.1.0/24; allocates .2 through .254; applies on initial setup only)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
