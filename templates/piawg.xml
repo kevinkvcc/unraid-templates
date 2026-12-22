@@ -7,16 +7,22 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Icon>https://raw.githubusercontent.com/kevinkvcc/unraid-templates/main/icons/piawg.png</Icon>
-  <Overview>Zero-config AmneziaWG VPN server in Docker with DPI obfuscation (AWG 2.0 default and AWG 3.1 switchable via piawg -obfs), built-in traffic stats &amp; live bandwidth monitoring (piawg -stat / piawg -stat -live), a PiVPN-style CLI (piawg -a / -qr / -d / -obfs / -stat), built-in TCP MSS Clamping, and native UniFi Travel Router compatibility (firmware 6.6.123+ on AWG 2.0). Powered by bundled userspace amneziawg-go—no host kernel module or --privileged mode required.
+  <Overview>Zero-config AmneziaWG &amp; standard WireGuard VPN server in Docker with DPI obfuscation (AWG 2.0 default, AWG 3.1, or standard WireGuard via piawg -obfs), easy PiVPN backup migration (piawg -rs), built-in traffic stats &amp; live bandwidth monitor (piawg -stat), an interactive menu (piawg) with PiVPN-style short commands, and native UniFi Travel Router compatibility (firmware 6.6.123+ on AWG 2.0). Powered by bundled userspace amneziawg-go—no host kernel module or --privileged mode required.
 
 Getting Started (CLI-only, no WebUI):
-Click the PiAWG container icon → Console, then run piawg -d to verify diagnostics and piawg -a to create your first client (use piawg -qr &lt;name&gt; to show QR codes, piawg -stat for traffic stats, and piawg -stat -live for real-time bandwidth).
+Click the PiAWG container icon → Console, then run piawg for the interactive menu, or use short commands like piawg -d (diagnostics), piawg -a (add client), piawg -qr &lt;name&gt; (QR code), and piawg -stat (traffic stats).
 
 Network Modes:
 - Bridge (Default)
 - Host (Supported)
 - Custom (ipvlan / macvlan — Supported)</Overview>
   <Changes>
+### 2026-12-22 (v1.8.0)
+- Added standard WireGuard mode (piawg -obfs wg) for official WireGuard app compatibility, plus direct PiVPN WireGuard .tgz backup import via piawg -rs (existing devices keep connecting right away).
+- Added an interactive menu (run piawg with no arguments) to manage clients, traffic, protocols, and backups without memorizing commands, plus in-place IPv6 leak-protection upgrades for older clients (piawg -sync -ipv6).
+- Improved Host mode compatibility so firewall rules apply only to PiAWG's own VPN network without interfering with other VPNs or containers, and made piawg -stat -live exit immediately on Enter.
+- Non-breaking upgrade from v1.7.0 (existing configs, keys, clients, and traffic history in appdata are preserved automatically).
+
 ### 2026-12-17 (v1.7.0)
 - Added built-in traffic stats (piawg -stat), historical Daily/Weekly/Monthly/Yearly graphs (piawg -stat awg0 / piawg -stat &lt;client&gt;), and a 1-second live bandwidth monitor (piawg -stat -live). History is saved automatically in traffic.db inside appdata and included in piawg -bk / piawg -rs backups.
 - Breaking CLI change: unified all 15 commands and sub-options to single-dash syntax (legacy dashless commands like piawg add and double-dash flags like --yes / --dry-run / --force / --ipv4 were removed). See the README v1.6 to v1.7 table if you use custom scripts.
@@ -72,4 +78,5 @@ Network Modes:
   <Config Name="IPv6 Leak Prevention (PIAWG_IPV6_BLOCK)" Target="PIAWG_IPV6_BLOCK" Default="1" Mode="" Description="Prevent IPv6 leaks by blocking IPv6 traffic (1 = enabled, 0 = disabled). Requires --sysctl net.ipv6.conf.all.forwarding=1 in Extra Parameters; otherwise protection is off and IPv6 may leak." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="LAN NAT Bypass CIDRs (PIAWG_LAN_BYPASS)" Target="PIAWG_LAN_BYPASS" Default="" Mode="" Description="[Optional] Enter your home LAN subnet(s) (e.g. 192.168.1.0/24) to show real VPN IPs on your LAN. Host / Custom mode only (requires a router static route, e.g. route 10.8.1.0/24 via the container/host LAN IP); not supported in Bridge mode." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Egress Interface Override (PIAWG_EGRESS_DEV)" Target="PIAWG_EGRESS_DEV" Default="" Mode="" Description="Optional egress interface for NAT masquerade (auto-detected when empty; mainly for multi-NIC Host mode)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Tunnel Interface Name (PIAWG_IFACE)" Target="PIAWG_IFACE" Default="awg0" Mode="" Description="Optional tunnel interface name (1-15 alphanumeric or '_' characters, e.g. wg0 or awg1; useful in Host mode when running multiple VPN containers)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
